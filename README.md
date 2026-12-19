@@ -5,6 +5,8 @@
 
 CART decision trees (classification and regression) and random forests written **from scratch in NumPy**, then checked against scikit-learn on the same data. The split search is vectorized with sorting and cumulative sums, the forests use bootstrap sampling, random feature subsets and out-of-bag scoring, and the test suite compares the split finder against a brute-force search.
 
+> **En resumen:** árboles de decisión CART y random forests escritos en NumPy, para clasificación y regresión. El árbol hace **exactamente las mismas predicciones** que el de scikit-learn, y el bosque llega a un **96,5 %** de precisión media en cáncer de mama (10 particiones distintas), frente al 96,1 % del de scikit-learn. La búsqueda del mejor corte está vectorizada y verificada contra una búsqueda por fuerza bruta. **21 tests** en GitHub Actions.
+
 ## Results
 
 **Classification — Breast Cancer Wisconsin** (569 tumours, 30 features, malignant vs. benign).
@@ -156,6 +158,10 @@ decision-tree-from-scratch/
 │   └── figures/
 └── requirements.txt
 ```
+
+## Qué aprendí
+
+Que la forma directa de buscar el mejor corte, probar cada umbral uno por uno, es demasiado lenta, y que ordenando una vez y usando sumas acumuladas salen todos los cortes de golpe. Para estar seguro de que la versión rápida era correcta, la comparé con una búsqueda por fuerza bruta. También vi en la práctica cómo un árbol sin límite memoriza el entrenamiento y cómo promediar muchos árboles aleatorios lo corrige. Y que con 114 tumores de test una sola partición no basta para decidir qué modelo es mejor, por eso doy la media de 10.
 
 ## Limitations and next steps
 
